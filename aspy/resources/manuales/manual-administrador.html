@@ -31,7 +31,7 @@
       <a class="btn btn-pdf" data-pdf href="pdf/manual-administrador.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>Descargar en PDF</a>
       <a class="btn btn-suave" href="#cap-1">Empezar a leer</a>
     </div>
-    <div class="meta"><span>Sitio: <b>aspy-web.vercel.app</b></span><span>Versión: <b>octubre 2026</b></span></div>
+    <div class="meta"><span>Sitio: <b>aspy-web.vercel.app</b></span><span>Versión: <b>diciembre 2026</b></span></div>
   </div>
 </section>
 
@@ -49,7 +49,7 @@
       <table class="tabla">
         <thead><tr><th>Rol</th><th>Quién es</th><th>Qué hace</th></tr></thead>
         <tbody>
-          <tr><td><strong>Administrador/a</strong></td><td>Dirección de la fundación</td><td>Ve los indicadores y administra usuarios, servicios, la agenda general, los datos bancarios y los ajustes del sistema.</td></tr>
+          <tr><td><strong>Administrador/a</strong></td><td>Dirección de la fundación</td><td>Ve los indicadores y administra usuarios, servicios, la agenda general, los datos bancarios y los ajustes del sistema. Si hace falta, también revisa los pagos.</td></tr>
           <tr><td><strong>Secretario/a</strong></td><td>Personal administrativo</td><td>Aprueba pagos, agenda y cancela citas, registra pacientes y profesionales. Si lo habilitas, también crea los horarios de cada profesional.</td></tr>
           <tr><td><strong>Profesional</strong></td><td>Terapeutas y psicólogos/as</td><td>Publica sus horarios (hasta la fecha que tú definas), marca asistencia y sube los reportes de sesión.</td></tr>
           <tr><td><strong>Cliente</strong></td><td>Familias y pacientes</td><td>Agenda y paga sus citas, descarga recibos y lee sus reportes.</td></tr>
@@ -72,13 +72,13 @@
         <li><span class="n">2</span> <strong>Número de citas:</strong> citas por mes, separadas por estado (agendadas, asistidas, canceladas, guardadas).</li>
         <li><span class="n">3</span> <strong>Accesos rápidos:</strong> <em>Agregar Usuario</em> y <em>Agregar Servicio</em>.</li>
       </ul>
-      <p>En el menú de la izquierda tienes: <strong>Avisos</strong>, <strong>Usuarios</strong>, <strong>Servicios</strong>, <strong>Citas</strong>, <strong>Horarios</strong> y <strong>Datos bancarios</strong>.</p>
+      <p>En el menú de la izquierda tienes: <strong>Avisos</strong>, <strong>Usuarios</strong>, <strong>Servicios</strong>, <strong>Citas</strong>, <strong>Horarios</strong>, <strong>Pagos</strong> y <strong>Datos bancarios</strong>.</p>
       <h3>Avisos: lo que hay por revisar</h3>
       <p>Debajo del saludo, el sistema dice qué está esperando a la fundación en este momento. Ves lo mismo que Secretaría:</p>
       <figure class="captura"><div class="marco"><img src="img/administrador/01b-por-revisar.jpg" alt="Avisos de administración en la Vista General: pagos por revisar y horarios por aprobar"></div></figure>
       <ul>
-        <li><strong>Pagos por revisar:</strong> citas que esperan que alguien apruebe o rechace su comprobante.</li>
-        <li><strong>Horarios por aprobar:</strong> turnos que crearon los/las profesionales y que las familias todavía no ven (capítulo 5).</li>
+        <li><strong>Pagos por revisar:</strong> citas que esperan que alguien apruebe o rechace su comprobante (capítulo 7).</li>
+        <li><strong>Horarios por aprobar:</strong> turnos que crearon los/las profesionales y que las familias todavía no ven (capítulo 6).</li>
         <li><strong>Citas virtuales sin enlace</strong> y <strong>citas sin asistencia marcada</strong>, cuando las hay.</li>
         <li><strong>Faltan los datos bancarios:</strong> solo te sale a ti, si todavía no cargaste la cuenta de la fundación. Sin ella, las familias no pueden pagar.</li>
       </ul>
@@ -172,7 +172,7 @@
       <figure class="captura"><div class="marco"><img src="img/administrador/07-citas.jpg" alt="Calendario semanal de citas"></div></figure>
       <p>Con <strong>Mes</strong> tienes una vista general para planificar:</p>
       <figure class="captura"><div class="marco"><img src="img/administrador/08-citas-mes.jpg" alt="Calendario mensual de citas"></div></figure>
-      <div class="aviso consejo"><span class="ico">🗂️</span><div><p>La aprobación de pagos y la cancelación de citas las hace <strong>secretaría</strong> desde su cuenta (ver el manual del personal administrativo).</p></div></div>
+      <div class="aviso consejo"><span class="ico">🗂️</span><div><p>La cancelación de citas la hace normalmente <strong>secretaría</strong> desde su cuenta (ver el manual del personal administrativo). Los pagos también puedes revisarlos tú: capítulo 7.</p></div></div>
       <h3>Citas presenciales y virtuales</h3>
       <p>Cada cita tiene la modalidad de su horario: la elige el/la profesional al crearlo y la revisa Secretaría. Las virtuales llevan el ícono de una <strong>cámara</strong>. Al hacer clic en una cita Guardada o Agendada puedes <strong>cambiarla a virtual o a presencial</strong> y poner, cambiar o quitar el <strong>enlace de la reunión</strong> (solo de Zoom, Microsoft Teams o Google Meet); normalmente lo hace Secretaría. El/la paciente recibe el enlace cuando su pago ya está aprobado.</p>
       <h3>Horarios: aprobarlos y revisar su modalidad</h3>
@@ -181,9 +181,27 @@
       <p>El paso a paso está en el manual del personal administrativo (capítulo <em>Horarios de profesionales</em>).</p>
     </section>
 
+    <!-- Pagos -->
+    <section class="capitulo" id="cap-pagos" data-titulo="Pagos">
+      <div class="cap-cabecera"><div class="cap-num">7</div><div><small>Capítulo 7</small><h2>Pagos</h2></div></div>
+      <p class="intro">Lo normal es que Secretaría revise los comprobantes, pero tú también puedes hacerlo: por ejemplo, cuando Secretaría no está y una familia espera que se confirme su cita.</p>
+      <figure class="captura"><div class="marco"><img src="img/administrador/12-pagos.jpg" alt="Lista de pagos del administrador con un pago pendiente resaltado"></div></figure>
+      <ul>
+        <li><span class="n">1</span> <strong>Pagos</strong>, en el menú. También llegas aquí tocando la tarjeta <em>Pagos por revisar</em> de la Vista General.</li>
+        <li><span class="n">2</span> El <strong>reloj amarillo</strong> marca los pagos que esperan revisión; el <strong>visto verde</strong>, los ya aprobados. Arriba puedes buscar por nombre, filtrar por aprobación o por fechas y descargar la lista en PDF o Excel.</li>
+      </ul>
+      <p>Con el <strong>ojo</strong> de cada fila abres el pago: ves el comprobante que subió la familia y los datos del pago.</p>
+      <figure class="captura"><div class="marco"><img src="img/administrador/13-pago-revisar.jpg" alt="Detalle de un pago pendiente con los botones Aprobar comprobante y No aprobar"></div></figure>
+      <ul>
+        <li><span class="n">1</span> <strong>Aprobar comprobante:</strong> la cita queda <em>Agendada</em> y se genera el recibo. A la familia y al/la profesional les llega un aviso.</li>
+        <li><span class="n">2</span> <strong>No aprobar:</strong> hay que escribir el motivo, que la familia lee en su panel. La cita se elimina y el horario vuelve a quedar libre. El comprobante se conserva el tiempo que elegiste en <em>Datos bancarios y ajustes</em> (capítulo 5).</li>
+      </ul>
+      <div class="aviso importante"><span class="ico">⚠️</span><div><p>Las dos acciones piden confirmación y <strong>no se deshacen</strong>. Antes de aprobar, revisa que el monto y el nombre del comprobante coincidan con la cita. El paso a paso completo está en el manual del personal administrativo (capítulo <em>Revisar y aprobar pagos</em>).</p></div></div>
+    </section>
+
     <!-- 6 -->
     <section class="capitulo" id="cap-6" data-titulo="Seguridad y buenas prácticas">
-      <div class="cap-cabecera"><div class="cap-num">7</div><div><small>Capítulo 7</small><h2>Seguridad y buenas prácticas</h2></div></div>
+      <div class="cap-cabecera"><div class="cap-num">8</div><div><small>Capítulo 8</small><h2>Seguridad y buenas prácticas</h2></div></div>
       <p class="intro">El sistema guarda datos sensibles de salud. Estas costumbres ayudan a protegerlos.</p>
       <ul>
         <li><strong>Una cuenta por persona.</strong> Nunca compartas tu usuario de administración.</li>

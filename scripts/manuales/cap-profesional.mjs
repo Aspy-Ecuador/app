@@ -130,6 +130,14 @@ try {
     await shot(p, "15b-horario-editar", { clip: { x: Math.max(0, caja.x - 20), y: Math.max(0, caja.y - 60), width: Math.min(1440 - Math.max(0, caja.x - 20), caja.width + 40), height: Math.min(900 - Math.max(0, caja.y - 60), caja.height + 90) } });
     await fila.getByRole("button", { name: "Cancelar", exact: true }).click();
   });
+  // La pantalla Manual de uso dentro del sistema (⋮ → Manual de uso): abre primero el manual del propio rol
+  await step("manual-sistema", async () => {
+    await go(p, "/manual"); await settle(p, 1500);
+    const marco = p.frameLocator("iframe").first();
+    await marco.locator("h1").first().waitFor({ timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    await shot(p, "99-manual-en-sistema");
+  });
 } finally {
   await b.close();
 }

@@ -173,6 +173,14 @@ try {
     await shot(p, "29-modo-oscuro");
     await p.getByRole("button", { name: /Cambiar a modo/ }).first().click(); await p.waitForTimeout(1200);
   });
+  // La pantalla Manual de uso dentro del sistema (⋮ → Manual de uso): abre primero el manual del propio rol
+  await step("manual-sistema", async () => {
+    await go(p, "/manual"); await settle(p, 1500);
+    const marco = p.frameLocator("iframe").first();
+    await marco.locator("h1").first().waitFor({ timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    await shot(p, "32-manual-en-sistema");
+  });
 } finally {
   await ctx.close();
 }

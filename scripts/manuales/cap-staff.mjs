@@ -173,7 +173,12 @@ try {
     await sel(p, "Paciente").click(); await p.waitForTimeout(400);
     await shot(p, "14-agendar-paciente");
     await p.getByRole("option", { name: "Carmen Vera" }).click(); await p.waitForTimeout(500);
-    await p.getByRole("gridcell", { name: "16" }).click(); await p.waitForTimeout(700);
+    // El primer día con un turno a las 10:00 (antes era siempre el 16, que no siempre cae dentro de los horarios de la demo)
+    const dias = p.locator(".MuiPickersDay-root:not(.Mui-disabled)");
+    for (let i = 0, n = await dias.count(); i < n; i++) {
+      await dias.nth(i).click(); await p.waitForTimeout(700);
+      if (await p.getByRole("button", { name: /10:00/ }).count()) break;
+    }
     await p.getByRole("button", { name: /10:00/ }).first().click(); await p.waitForTimeout(400);
     await mark(p, sel(p, "Paciente"), "1");
     await mark(p, p.getByRole("button", { name: "Proceder a pagar" }), "2");
@@ -277,6 +282,14 @@ try {
       await habilitar(false);
       await p.reload(); await settle(p, 800);
     }
+  });
+  // La pantalla Manual de uso dentro del sistema (⋮ → Manual de uso): abre primero el manual del propio rol
+  await step("manual-sistema", async () => {
+    await go(p, "/manual"); await settle(p, 1500);
+    const marco = p.frameLocator("iframe").first();
+    await marco.locator("h1").first().waitFor({ timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    await shot(p, "99-manual-en-sistema");
   });
 } finally {
   await b.close();

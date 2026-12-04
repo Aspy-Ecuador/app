@@ -77,6 +77,19 @@ try {
     await mark(p, zona, "2");
     await shot(p, "11-horarios");
   });
+  // El Admin también revisa los comprobantes (lo normal es que lo haga Secretaría). Solo mira: no aprueba ni rechaza.
+  await step("pagos", async () => {
+    await go(p, "/pagos"); await settle(p, 1000);
+    const pend = p.locator('[role="row"]').filter({ has: p.locator('[data-testid*="Schedule"], [data-testid*="Pending"], [data-testid*="AccessTime"]') });
+    await mark(p, p.getByRole("button", { name: "Pagos", exact: true }).first(), "1");
+    await mark(p, pend.first(), "2");
+    await shot(p, "12-pagos");
+    await pend.first().locator('[data-testid*="Visibility"]').click(); await settle(p, 1500);
+    await p.getByText("Abriendo el archivo").waitFor({ state: "hidden", timeout: 20000 }).catch(() => {}); await p.waitForTimeout(600);
+    await mark(p, p.getByRole("button", { name: "Aprobar comprobante" }), "1");
+    await mark(p, p.getByRole("button", { name: "No aprobar" }), "2");
+    await shot(p, "13-pago-revisar");
+  });
   await step("retiro", async () => {
     await go(p, "/usuarios"); await settle(p, 800);
     const escudo = row("Rosa").first().locator('[data-testid="GppBadOutlinedIcon"]');
@@ -84,6 +97,14 @@ try {
     await escudo.hover(); await p.waitForTimeout(700);
     await mark(p, escudo, "");
     await shot(p, "10-usuario-retiro");
+  });
+  // La pantalla Manual de uso dentro del sistema (⋮ → Manual de uso): abre primero el manual del propio rol
+  await step("manual-sistema", async () => {
+    await go(p, "/manual"); await settle(p, 1500);
+    const marco = p.frameLocator("iframe").first();
+    await marco.locator("h1").first().waitFor({ timeout: 20000 }).catch(() => {});
+    await p.waitForTimeout(2500);
+    await shot(p, "99-manual-en-sistema");
   });
 } finally {
   await b.close();
