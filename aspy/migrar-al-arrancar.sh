@@ -20,6 +20,7 @@ if ! timeout 120 php artisan migrate --force; then
     --path=$M/2026_10_10_000001_enlace_de_cita_virtual.php \
     --path=$M/2026_10_11_000001_modalidad_y_aprobacion_de_horarios.php \
     --path=$M/2026_10_11_000002_avisos.php \
+    --path=$M/2026_12_04_000001_limpiar_datos_de_prueba.php \
     || echo "AVISO: tampoco se pudieron aplicar. Revisa la conexión a la base de datos."
 fi
 
