@@ -592,6 +592,21 @@ try {
       await ctx.close();
     }
     {
+      // El Admin tiene la misma tarjeta: antes llevaba a una página 404 porque no tenía la pantalla Pagos
+      const { ctx, p } = await sesion("Admin");
+      await settle(p, 1200);
+      const zona = p.getByRole("region", { name: "Avisos" });
+      await zona.getByRole("button", { name: /^Pagos por revisar: [0-9]+[.]/ }).click(); await p.waitForTimeout(900);
+      ok("Admin · avisos: «Pagos por revisar» lleva a la lista de pagos", new URL(p.url()).pathname === "/pagos" && (await p.getByText("Lista de pagos").first().isVisible().catch(() => false)), p.url());
+      const porRevisar = lista(await api("Admin", "/appointment")).find((c) => c.appointment_status?.appointment_status_id === 1);
+      if (porRevisar) {
+        await go(p, `/pagos/${porRevisar.payment_id}`); await settle(p, 900);
+        ok("Admin · pagos: el detalle de un pago pendiente ofrece aprobarlo o rechazarlo",
+          (await p.getByRole("button", { name: "Aprobar comprobante" }).isVisible().catch(() => false)) && (await p.getByRole("button", { name: "No aprobar" }).isVisible().catch(() => false)), p.url());
+      } else ok("Admin · pagos: hay un pago por revisar para abrir su detalle", false);
+      await ctx.close();
+    }
+    {
       // Una cita por revisar de alguna familia de la demo (todas entran con la misma contraseña)
       const cita = lista(await api("Staff", "/appointment")).find((c) => c.appointment_status?.appointment_status_id === 1);
       const correo = cita ? lista(await api("Staff", "/person")).find((x) => x.person_id === cita.client.person_id)?.user_account?.email : null;

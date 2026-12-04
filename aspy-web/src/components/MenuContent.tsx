@@ -30,6 +30,7 @@ const adminListItems: NavItem[] = [
   { text: "Usuarios", route: "/usuarios", icon: <GroupRoundedIcon /> },
   { text: "Servicios", route: "/servicios", icon: <AssignmentRoundedIcon /> },
   { text: "Citas", route: "/citas", icon: <CalendarMonthRoundedIcon /> },
+  { text: "Pagos", route: "/pagos", icon: <PaymentRoundedIcon /> },
   {
     text: "Datos bancarios",
     route: "/datos-bancarios",

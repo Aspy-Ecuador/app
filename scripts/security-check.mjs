@@ -262,7 +262,12 @@ check("Cliente B cancela su cita (>24h)", r.status === 200, JSON.stringify(r.dat
 r = await call("POST", "/appointment/appointment-create", S.token, await booking(S, A, slot3));
 check("Staff agenda una cita a nombre de un cliente", r.status === 201, JSON.stringify(r.data));
 const apptFutura = r.data?.appointment?.appointment_id;
-await call("PUT", "/appointment/appointment-approve", S.token, { appointmentId: apptFutura });
+const apptFuturaPago = r.data?.appointment?.payment_id;
+// El Admin también revisa pagos (pantalla Pagos, igual que Secretaría)
+r = await call("GET", "/payment", admin.token);
+check("Admin ve el pago por revisar", r.status === 200 && r.data.some((p) => p.payment_id === apptFuturaPago), r.status);
+r = await call("PUT", "/appointment/appointment-approve", admin.token, { appointmentId: apptFutura });
+check("Admin aprueba un pago", r.status === 200, JSON.stringify(r.data));
 r = await call("PUT", "/appointment/appointment-complete", P1.token, { appointmentId: apptFutura });
 check("No se marca asistencia de una cita que aún no empieza", r.status === 422, r.status);
 
